@@ -1,4 +1,4 @@
-aws_profile         = "fintrack-dev"
+aws_profile         = "teamcloud-tf"
 github_access_token = ""
 
 # Valores por defecto (descomentar para cambiarlos):

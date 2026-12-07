@@ -9,12 +9,12 @@
 # nombre no sea de Cardea.
 #
 # Uso:
-#     aws sso login --profile fintrack-dev
-#     AWS_PROFILE=fintrack-dev infra/bootstrap.sh
+#     aws login --profile teamcloud
+#     AWS_PROFILE=teamcloud-tf infra/bootstrap.sh
 
 set -euo pipefail
 
-export AWS_PROFILE="${AWS_PROFILE:-fintrack-dev}"
+export AWS_PROFILE="${AWS_PROFILE:-teamcloud-tf}"
 REGION="${AWS_DEFAULT_REGION:-eu-west-1}"
 TAGS='[{"Key":"Project","Value":"cardea"},{"Key":"Environment","Value":"dev"},{"Key":"ManagedBy","Value":"bootstrap"}]'
 

@@ -2,7 +2,7 @@
 # sin SSH ni claves. En subred privada (Fenora lo tiene en la pública): SSM sale por
 # la NAT instance y no se paga otra IPv4 pública.
 #
-#   aws ssm start-session --target <id> --profile fintrack-dev \
+#   aws ssm start-session --target <id> --profile teamcloud-tf \
 #     --document-name AWS-StartPortForwardingSessionToRemoteHost \
 #     --parameters host=<aurora>,portNumber=5432,localPortNumber=15432
 
@@ -27,7 +27,7 @@ variable "instance_type" {
 
 variable "aws_profile_hint" {
   type        = string
-  default     = "fintrack-dev"
+  default     = "teamcloud-tf"
   description = "Perfil que se imprime en el comando de sesión."
 }
 

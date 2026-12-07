@@ -22,8 +22,8 @@
         "iam:DeleteOpenIDConnectProvider"
       ],
       "Resource": [
-        "arn:aws:iam::966378755474:role/cardea-dev-github-actions",
-        "arn:aws:iam::966378755474:oidc-provider/token.actions.githubusercontent.com"
+        "arn:aws:iam::417032138187:role/cardea-dev-github-actions",
+        "arn:aws:iam::417032138187:oidc-provider/token.actions.githubusercontent.com"
       ]
     },
     {
@@ -113,9 +113,9 @@
         "dynamodb:DeleteTable"
       ],
       "Resource": [
-        "arn:aws:s3:::cardea-terraform-state-966378755474",
-        "arn:aws:s3:::cardea-terraform-state-966378755474/*",
-        "arn:aws:dynamodb:eu-west-1:966378755474:table/cardea-terraform-locks"
+        "arn:aws:s3:::cardea-terraform-state-417032138187",
+        "arn:aws:s3:::cardea-terraform-state-417032138187/*",
+        "arn:aws:dynamodb:eu-west-1:417032138187:table/cardea-terraform-locks"
       ]
     },
     {
