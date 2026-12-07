@@ -1,6 +1,6 @@
 # Infra de Cardea
 
-Terraform plano en `environments/dev`, módulos en `modules/`, estado en `cardea-terraform-state-966378755474` con locks en `cardea-terraform-locks`. Cuenta `966378755474` (compartida con Fenora), región `eu-west-1`, perfil local `fintrack-dev`. Especificación: `specs/001-infra-base/`.
+Terraform plano en `environments/dev`, módulos en `modules/`, estado en `cardea-terraform-state-417032138187` con locks en `cardea-terraform-locks`. Cuenta `417032138187` (compartida con Fenora), región `eu-west-1`, perfil local `teamcloud-tf`. Especificación: `specs/001-infra-base/`.
 
 ## Qué hay
 
@@ -22,12 +22,12 @@ Terraform plano en `environments/dev`, módulos en `modules/`, estado en `cardea
 
 ## Orden de arranque (una vez)
 
-1. **Estado remoto**: `AWS_PROFILE=fintrack-dev infra/bootstrap.sh` (idempotente).
+1. **Estado remoto**: `AWS_PROFILE=teamcloud-tf infra/bootstrap.sh` (idempotente).
 2. **Primer apply local**, con plan, resumen y OK (crea los roles de CI, que aún no existen):
    ```bash
    cd infra/environments/dev
-   export AWS_PROFILE=fintrack-dev
-   terraform init -backend-config="bucket=cardea-terraform-state-966378755474"
+   export AWS_PROFILE=teamcloud-tf
+   terraform init -backend-config="bucket=cardea-terraform-state-417032138187"
    terraform plan -out=tfplan
    terraform show -json tfplan > tfplan.json && python3 ../../../.github/scripts/guardia_plan.py tfplan.json
    terraform apply tfplan
@@ -59,15 +59,15 @@ Fuera de Terraform y siempre por CLI (nunca por consola): `bootstrap.sh`, la pol
 
 - **Acceso a Aurora**: `terraform output -raw bastion_ssm_command` y port forwarding:
   ```bash
-  aws ssm start-session --target <bastion> --profile fintrack-dev \
+  aws ssm start-session --target <bastion> --profile teamcloud-tf \
     --document-name AWS-StartPortForwardingSessionToRemoteHost \
     --parameters host=<aurora_connection_endpoint>,portNumber=5432,localPortNumber=15432
-  PGPASSWORD="$(aws rds generate-db-auth-token --hostname <aurora> --port 5432 --username <usuario_iam> --profile fintrack-dev)" \
+  PGPASSWORD="$(aws rds generate-db-auth-token --hostname <aurora> --port 5432 --username <usuario_iam> --profile teamcloud-tf)" \
     psql "host=localhost port=15432 dbname=cardea_dev user=<usuario_iam> sslmode=require"
   ```
   El usuario maestro `cardea_admin` usa la contraseña del secreto `aurora_master_secret_arn`; los usuarios de servicio con IAM los crea la migración de la spec 002.
 - **Aurora en pausa**: con `min_acu = 0` se pausa a los 5 minutos sin conexiones; la primera conexión tras la pausa tarda unos segundos (`DatabaseResumingException`) y hay que reintentar.
-- **Coste en reposo**: unos 12 €/mes (NAT, bastión, una IPv4 pública, discos, secreto). El bastión se puede parar cuando no se use: `aws ec2 stop-instances --instance-ids <bastion> --profile fintrack-dev`.
+- **Coste en reposo**: unos 12 €/mes (NAT, bastión, una IPv4 pública, discos, secreto). El bastión se puede parar cuando no se use: `aws ec2 stop-instances --instance-ids <bastion> --profile teamcloud-tf`.
 - **Destrucciones**: la guardia del plan para cualquier borrado de datos. Para autorizar uno a mano: `workflow_dispatch` de `infra-apply.yml` con `permitir_destruccion` y la dirección exacta.
 
 ## Riesgos de la cuenta compartida

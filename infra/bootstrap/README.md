@@ -29,8 +29,8 @@ aws iam put-role-policy \
   --role-name cardea-dev-github-actions \
   --policy-name arranque-ci-caduca-2027-01-31 \
   --policy-document file://politica-arranque-ci.json \
-  --profile fintrack-dev
-aws iam list-role-policies --role-name cardea-dev-github-actions --profile fintrack-dev
+  --profile teamcloud-tf
+aws iam list-role-policies --role-name cardea-dev-github-actions --profile teamcloud-tf
 # Debe listar cardea-dev-github-actions-deploy y arranque-ci-caduca-2027-01-31.
 ```
 
